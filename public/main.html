@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiNDbank</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .modal { display: none; }
+        .modal.show { display: flex; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-8">
+        <header class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold">MiNDbank</h1>
+            <a href="/admin" class="text-blue-500 hover:underline">Admin Panel</a>
+        </header>
+
+        <!-- Advanced Search Form -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h2 class="text-2xl font-bold mb-4">Advanced Search</h2>
+            <form id="searchForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <input type="text" id="searchQuery" placeholder="Enter Keywords/Phrases" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700">
+                    <input type="text" id="searchTopic" placeholder="Topic" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700">
+                    <input type="text" id="searchType" placeholder="Type" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700">
+                    <input type="text" id="searchCountry" placeholder="Country" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700">
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Documents Display -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-4" id="documentsHeader">Recent Documents</h2>
+            <div id="documentsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Document cards will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto">
+            <div class="modal-content py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-2xl font-bold">Download Document</p>
+                    <div class="modal-close cursor-pointer z-50">
+                        <svg class="fill-current text-black" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path></svg>
+                    </div>
+                </div>
+                <form id="downloadForm">
+                    <input type="hidden" id="downloadDocId">
+                    <input type="hidden" id="downloadDocPath">
+                    <div class="grid grid-cols-1 gap-4">
+                        <input type="text" id="downloadName" placeholder="Your Name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" required>
+                        <input type="text" id="downloadOrg" placeholder="Organization (Optional)" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700">
+                        <textarea id="downloadReason" placeholder="Reason for download" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" required></textarea>
+                    </div>
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Proceed to Download</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/public.js"></script>
+</body>
+</html>
